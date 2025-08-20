@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/form.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <form id="signup-form">
+            <h2>Регистрация</h2>
+            <div>
+                <label for="first_name">Имя:</label>
+                <input type="text" id="first_name" name="first_name" required>
+            </div>
+            <div>
+                <label for="last_name">Очество:</label>
+                <input type="text" id="last_name" name="last_name" required>
+            </div>
+            <div>
+                <label for="email">Почта:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <label for="confirm-password">Подтвердите пароль:</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+            </div>
+            <div id="confirm-password-error"></div>
+            <div>
+                <input id="login-btn" type="submit" value="Зарегистрироваться">
+            </div>
+        </form>
+    </main>
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/signup.js"></script>
+
+</html>

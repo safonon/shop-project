@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{.GPU.Product.ProductName}}</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link rel="stylesheet" href="/static/styles/product.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <aside>
+            <a href="/products?category=1">
+                <p>Видеокарты</p>
+            </a>
+            <a href="/products?category=2">
+                <p>Процессоры</p>
+            </a>
+            <a href="/products?category=3">
+                <p>Оперативная память</p>
+            </a>
+            <a href="/products?category=4">
+                <p>SSD накопители</p>
+            </a>
+            <a href="/products?category=5">
+                <p>HDD накопители</p>
+            </a>
+        </aside>
+
+        <div class="frame">
+            <h2>Процессор: {{.GPU.Product.ProductName}}</h2>
+            <div id="product-info">
+                <img src="/{{.GPU.Product.Image}}">
+                <p><strong>Страна производитель:</strong> {{.GPU.Product.Country}}</p>
+                <p><strong>Описание:</strong> {{.GPU.Product.Description}}</p>
+                <p><strong>Бренд:</strong> {{.GPU.Product.Brand}}</p>
+                <p><strong>Наличие:</strong> {{.GPU.Product.Stock}}</p>
+                <p><strong>Цена:</strong> {{.GPU.Product.Price}} у.е.</p>
+
+                <p><strong>Штатная частота:</strong> {{.GPU.CoreClock}} (MHz)</p>
+                <p><strong>Турбочастота:</strong> {{.GPU.BoostClock}} (MHz)</p>
+                <p><strong>Тип памяти:</strong> {{.GPU.MemoryType}}</p>
+                <p><strong>Размер памяти:</strong> {{.GPU.MemorySize}} (GB)</p>
+                <p><strong>Энергопотребление:</strong> {{.GPU.PowerConsumption}} (W)</p>
+                <p><strong>Интерфейс подключения:</strong> {{.GPU.InputInterface}}</p>
+                <p><strong>Система охлаждения:</strong> {{.GPU.CoolingSystem}}</p>
+                <p><strong>Тип и количество видеоразъемов:</strong> {{.GPU.OutputPorts}}</p>
+                <p><strong>Количество подключаемых одновременно мониторов:</strong> {{.GPU.Monitors}}</p>
+            </div>
+
+            <div class="rating">
+                <p><strong>Рейтинг:</strong> {{.GPU.Product.Rating}}</p>
+                <p><strong>Всего голосов:</strong> {{.GPU.Product.RatingCount}}</p>
+            </div>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <h3>Проголосовать:</h3>
+            <div class="score">
+                <ul id="scores">
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                </ul>
+            </div>
+            <div class="buttons">
+                <button id="wish-list-btn" type="submit">Добавить в список желаемого</button>
+                <button id="cart_btn" type="submit">Добавить в корзину</button>
+                <button id="comprassion_btn" type="submit">Добавить в сравнение</button>
+            </div>
+
+            <div class="comments">
+                {{range .Comments}}
+                <div class="comment">
+                    <h4>{{.User.FirstName}} {{.User.LastName}}</h4>
+                    <h5>{{.CreatedAt}}</h5>
+                    <p>{{.Message}}</p>
+                </div>
+                {{end}}
+
+                <form id="commentForm">
+                    <div>
+                        <label for="message">Оставить комментарий:</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit">Прокомментировать</button>
+                    </div>
+                </form>
+            </div>
+            {{end}}
+            {{ if .isAdmin }}
+            <button id="edit-btn" type="submit">Редактировать</button>
+            <button id="delete-btn" type="submit">Удалить</button>
+            <form id="productForm" style="display: none !important;">
+                <div class="form-group">
+                    <label for="product_name">Имя продукта:</label>
+                    <input type="text" id="product_name" name="product_name" value="{{.GPU.Product.ProductName}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="category">Категория:</label>
+                    <input type="text" id="category" name="category" value="Видеокарта" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="country">Страна производитель:</label>
+                    <input type="text" id="country" name="country" value="{{.GPU.Product.Country}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description">{{.GPU.Product.Description}}</textarea><br>
+                </div>
+                <div class="form-group">
+                    <label for="brand">Бренд:</label>
+                    <input type="text" id="brand" name="brand" value="{{.GPU.Product.Brand}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="stock">В наличие:</label>
+                    <input type="number" id="stock" name="stock" value="{{.GPU.Product.Stock}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="price">Цена (рублей):</label>
+                    <input type="number" id="price" name="price" value="{{.GPU.Product.Price}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="core_clock">Штатная частота (MHz):</label>
+                    <input type="number" id="core_clock" name="core_clock" value="{{.GPU.CoreClock}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="boost_clock">Турбочастота (MHz):</label>
+                    <input type="number" id="boost_clock" name="boost_clock" value="{{.GPU.BoostClock}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="memory_type">Тип видеопамяти:</label>
+                    <input type="text" id="memory_type" name="memory_type" value="{{.GPU.MemoryType}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="memory_size">Видеопамять (Гб):</label>
+                    <input type="number" id="memory_size" name="memory_size" value="{{.GPU.MemorySize}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="power_consumption">Энергопотребление (W):</label>
+                    <input type="number" id="power_consumption" name="power_consumption" value="{{.GPU.PowerConsumption}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="input_interface">Интерфейс подключения:</label>
+                    <input type="text" id="input_interface" name="input_interface" value="{{.GPU.InputInterface}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="cooling_system">Система охлаждения:</label>
+                    <input type="text" id="cooling_system" name="cooling_system" value="{{.GPU.CoolingSystem}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="output_ports">Тип и количество видеоразъемов:</label>
+                    <input type="text" id="output_ports" name="output_ports" value="{{.GPU.OutputPorts}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="monitors">Количество подключаемых одновременно мониторов:</label>
+                    <input type="number" id="monitors" name="monitors" value="{{.GPU.Monitors}}" required><br>
+                </div>
+                <button type="submit">Изменить</button>
+            </form>
+            {{end}}
+        </div>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/utility.js"></script>
+<script src="/static/scripts/oneProduct.js"></script>
+
+</html>

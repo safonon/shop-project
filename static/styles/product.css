@@ -1,0 +1,53 @@
+.frame {
+    padding: 10px;
+}
+
+.frame p {
+    padding: 10px
+}
+
+.score {
+    display: flex;
+    margin: 20px 10px;
+
+}
+
+.score li {
+    display: inline;
+}
+
+.rating {
+    padding: 10px;
+}
+
+#product-info {
+    margin-bottom: 10px;
+} 
+
+.buttons button {
+    width: 100px;
+}
+
+.comments {
+    margin: 10px;
+}
+
+.comment {
+    border: 1px #aaaaaa solid;
+    padding: 10px;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+}
+
+#commentForm {
+    padding: 10px;
+}
+
+#scores li {
+  cursor: pointer;
+}
+
+#scores li:hover {
+  text-decoration: underline;
+  color: gray;
+}

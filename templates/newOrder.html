@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Оформить заказ</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="">
+        <div id="form-block">
+            <h3>Информация о заказе</h3>
+            <form id="profile_form">
+                <p>
+                    Имя: <input type="text" name="first_name" value="{{.User.FirstName}}" required>
+                </p>
+                <p>
+                    Фамилия: <input type="text" name="last_name" value="{{.User.LastName}}" required>
+                </p>
+                <p>
+                    Email: <input type="email" name="email" value="{{.User.Email}}" required>
+                </p>
+                <p>
+                    Телефон: <input type="text" name="phone" value="{{.User.Phone}}">
+                </p>
+                <h3>Адресс</h3>
+                <p>
+                    Дом: <input type="text" name="house" value="{{.User.Address.House}}" required>
+                </p>
+                <p>
+                    Улица: <input type="text" name="street" value="{{.User.Address.Street}}" required>
+                </p>
+                <p>
+                    Город: <input type="text" name="city" value="{{.User.Address.City}}" required>
+                </p>
+                <p>
+                    Область: <input type="text" name="state" value="{{.User.Address.State}}" required>
+                </p>
+                <p>
+                    Почтовый индекс: <input type="text" name="postal_code" value="{{.User.Address.PostalCode}}" required>
+                </p>
+                <p>
+                    Страна: <input type="text" name="country" value="{{.User.Address.Country}}" required>
+                </p>
+            </form>
+
+            <div id="products-container" class="products-container">
+                {{range .Products}}
+                <div class="product">
+                    <img src="/{{.Product.Image}}">
+                    <a href="/products/{{.Product.Category.CategoryName}}/{{.Product.ID}}">
+                        <h2>{{.Product.ProductName}}</h2>
+                    </a>
+                    <div class="product-info">
+                        <h3>Цена: <span id="price">{{.Product.Price}}</span> y.e.</h3>
+                    </div>
+                </div>
+                <hr>
+                {{end}}
+            </div>
+            <h3 id="total-price">Итоговая цена: {{.TotalPrice}} y.e.</h3>
+            <button id="order" type="submit">Оформить заказ</button>
+        </div>
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/order.js"></script></html>

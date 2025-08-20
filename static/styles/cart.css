@@ -1,0 +1,19 @@
+.rating {
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
+}
+
+.dec-button {
+    margin: 10px;
+    padding: 5px 10px;
+    border: 1px black solid;
+    cursor: pointer;
+}
+
+.inc-button {
+    margin: 10px;
+    padding: 5px 10px;
+    border: 1px black solid;
+    cursor: pointer;
+}

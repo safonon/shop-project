@@ -1,0 +1,32 @@
+.scroll-container {
+    width: 100%;
+    overflow-x: scroll;
+    white-space: nowrap;
+}
+
+.sector {
+    position: relative;
+    display: inline-block;
+    margin-right: 10px;
+    /* Adjust the margin between sectors as desired */
+}
+
+img {
+    width: 200px;
+    height: auto;
+}
+
+.best {
+    color: green;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: gray;
+  cursor: pointer;
+}

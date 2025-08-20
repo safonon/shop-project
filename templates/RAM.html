@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{.RAM.Product.ProductName}}</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link rel="stylesheet" href="/static/styles/product.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <aside>
+            <a href="/products?category=1">
+                <p>Видеокарты</p>
+            </a>
+            <a href="/products?category=2">
+                <p>Процессоры</p>
+            </a>
+            <a href="/products?category=3">
+                <p>Оперативная память</p>
+            </a>
+            <a href="/products?category=4">
+                <p>SSD накопители</p>
+            </a>
+            <a href="/products?category=5">
+                <p>HDD накопители</p>
+            </a>
+        </aside>
+
+        <div class="frame">
+            <h2>Оперативная память: {{.RAM.Product.ProductName}}</h2>
+            <div id="product-info">
+                <img src="/{{.RAM.Product.Image}}">
+                <p><strong>Страна производитель:</strong> {{.RAM.Product.Country}}</p>
+                <p><strong>Описание:</strong> {{.RAM.Product.Description}}</p>
+                <p><strong>Бренд:</strong> {{.RAM.Product.Brand}}</p>
+                <p><strong>Наличие:</strong> {{.RAM.Product.Stock}}</p>
+                <p><strong>Цена:</strong> {{.RAM.Product.Price}} y.e.</p>
+
+                <p><strong>Объём:</strong> {{.RAM.Capacity}} (GB)</p>
+                <p><strong>Скорость:</strong> {{.RAM.Speed}} (MB/s)</p>
+                <p><strong>Тип памяти:</strong> {{.RAM.MemoryType}}</p>
+                <p><strong>Задержка памяти:</strong> {{.RAM.CasLatency}} (ms)</p>
+                <p><strong>Напряжение:</strong> {{.RAM.Voltage}} (V)</p>
+                <p><strong>Теплораспределители:</strong> {{.RAM.HeatSpreader}}</p>
+            </div>
+
+            <div class="rating">
+                <p><strong>Рейтинг:</strong> {{.RAM.Product.Rating}}</p>
+                <p><strong>Всего голосов:</strong> {{.RAM.Product.RatingCount}}</p>
+            </div>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <h3>Проголосовать:</h3>
+            <div class="score">
+                <ul id="scores">
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                </ul>
+            </div>
+            <div class="buttons">
+                <button id="wish-list-btn" type="submit">Добавить в список желаемого</button>
+                <button id="cart_btn" type="submit">Добавить в корзину</button>
+                <button id="comprassion_btn" type="submit">Добавить в сравнение</button>
+            </div>
+
+            <div class="comments">
+                {{range .Comments}}
+                <div class="comment">
+                    <h4>{{.User.FirstName}} {{.User.LastName}}</h4>
+                    <h5>{{.CreatedAt}}</h5>
+                    <p>{{.Message}}</p>
+                </div>
+                {{end}}
+
+                <form id="commentForm">
+                    <div>
+                        <label for="message">Оставить комментарий:</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit">Прокомментировать</button>
+                    </div>
+                </form>
+            </div>
+            {{end}}
+            {{ if .isAdmin }}
+            <button id="edit-btn" type="submit">Редактировать</button>
+            <button id="delete-btn" type="submit">Удалить</button>
+            <form id="productForm" style="display: none !important;">
+                <div class="form-group">
+                    <label for="product_name">Имя продукта:</label>
+                    <input type="text" id="product_name" name="product_name" value="{{.RAM.Product.ProductName}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="category">Категория:</label>
+                    <input type="text" id="category" name="category" value="Память" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="country">Страна производитель:</label>
+                    <input type="text" id="country" name="country" value="{{.RAM.Product.Country}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description">{{.RAM.Product.Description}}</textarea><br>
+                </div>
+                <div class="form-group">
+                    <label for="brand">Бренд:</label>
+                    <input type="text" id="brand" name="brand" value="{{.RAM.Product.Brand}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="stock">В наличие:</label>
+                    <input type="number" id="stock" name="stock" value="{{.RAM.Product.Stock}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="price">Цена (рублей):</label>
+                    <input type="number" id="price" name="price" value="{{.RAM.Product.Price}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Объём (GB):</label>
+                    <input type="number" id="capacity" name="capacity" value="{{.RAM.Capacity}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="speed">Скорость (MB/s):</label>
+                    <input type="number" id="speed" name="speed" step="0.01" value="{{.RAM.Speed}}"  required><br>
+                </div>
+                <div class="form-group">
+                    <label for="memory_type">Тип память:</label>
+                    <input type="text" id="memory_type" name="memory_type" value="{{.RAM.MemoryType}}"  required><br>
+                </div>
+                <div class="form-group">
+                    <label for="cas_latency">Задержка памяти (ms):</label>
+                    <input type="number" id="cas_latency" name="cas_latency" value="{{.RAM.CasLatency}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="voltage">Напряжение (V):</label>
+                    <input type="number" id="voltage" name="voltage" value="{{.RAM.Voltage}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="heat_spreader">Теплораспределители:</label>
+                    <input type="text" id="heat_spreader" name="heat_spreader"  value="{{.RAM.HeatSpreader}}" required><br>
+                </div>
+                <button type="submit">Изменить</button>
+            </form>
+            {{end}}
+        </div>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/utility.js"></script>
+<script src="/static/scripts/oneProduct.js"></script>
+
+</html>

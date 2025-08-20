@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить RAM</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/admin.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Добавить оперативную память</h1>
+        <form id="productForm">
+            <div class="form-group">
+                <label for="product_name">Имя продукта:</label>
+                <input type="text" id="product_name" name="product_name" required><br>
+            </div>
+            <div class="form-group">
+                <label for="category">Категория:</label>
+                <input type="text" id="category" name="category" value="Память" required><br>
+            </div>
+            <div class="form-group">
+                <label for="country">Страна производитель:</label>
+                <input type="text" id="country" name="country" required><br>
+            </div>
+            <div class="form-group">
+                <label for="description">Описание:</label>
+                <textarea id="description" name="description" required></textarea><br>
+            </div>
+            <div class="form-group">
+                <label for="brand">Бренд:</label>
+                <input type="text" id="brand" name="brand" required><br>
+            </div>
+            <div class="form-group">
+                <label for="stock">В наличие:</label>
+                <input type="number" id="stock" name="stock" required><br>
+            </div>
+            <div class="form-group">
+                <label for="price">Цена (рублей):</label>
+                <input type="number" id="price" name="price" step="0.01" required><br>
+            </div>
+            <div class="form-group">
+                <label for="image">Изображение:</label>
+                <input type="file" id="image" name="image"><br>
+            </div>
+            <div class="form-group">
+                <label for="capacity">Объём (GB):</label>
+                <input type="number" id="capacity" name="capacity" required><br>
+            </div>
+            <div class="form-group">
+                <label for="speed">Скорость (MB/s):</label>
+                <input type="number" id="speed" name="speed" required><br>
+            </div>
+            <div class="form-group">
+                <label for="memory_type">Тип память:</label>
+                <input type="text" id="memory_type" name="memory_type" required><br>
+            </div>
+            <div class="form-group">
+                <label for="cas_latency">Задержка памяти (ms):</label>
+                <input type="number" id="cas_latency" name="cas_latency" step="0.01" required><br>
+            </div>
+            <div class="form-group">
+                <label for="voltage">Напряжение (V):</label>
+                <input type="number" id="voltage" name="voltage" step="0.01" required><br>
+            </div>
+            <div class="form-group">
+                <label for="heat_spreader">Теплораспределители:</label>
+                <input type="text" id="heat_spreader" name="heat_spreader" required><br>
+            </div>
+            <button type="submit">Добавить</button>
+        </form>
+    </main>
+
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/utility.js"></script>
+<script src="/static/scripts/addProduct.js"></script></html>

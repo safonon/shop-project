@@ -1,0 +1,72 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f6f7f7;
+    margin: 1% 1%;
+    padding: 2% 3%;
+}
+
+html {
+    background-color: #E3EBEB;
+    font-family: 'Iosevka Web';
+}
+
+a,
+p {
+    font-size: 16px;
+    color: #0D0D0D;
+    text-decoration: none;
+}
+
+
+a:visited {
+    color: #0F0F0F;
+}
+
+a:hover {
+    color: #424242;
+}
+
+a:active {
+    color: #424242;
+}
+
+header {
+    display: flex;
+    padding-bottom: 25px;
+    justify-content: space-between;
+}
+
+.logo img {
+    width: 200px;
+    height: auto;
+}
+
+.logo h1 {
+    font-size: 36px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    padding-top: 5px;
+}
+
+nav ul li {
+    margin-right: 30px;
+    font-size: 20px;
+}
+
+footer {
+    padding-top: 25px;
+    align-content: center;
+    height: 25px;
+    display: flex;
+    justify-content: flex-end;
+}

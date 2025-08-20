@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="">
+        {{range .Response}}
+        <div id="form-block">
+            <h3>Информация о заказе</h3>
+            <div id="profile_form">
+                <p>
+                    Имя: {{.Order.User.FirstName}}
+                </p>
+                <p>
+                    Фамилия: {{.Order.User.LastName}}
+                </p>
+                <p>
+                    Email: {{.Order.User.Email}}
+                </p>
+                <p>
+                    Телефон: {{.Order.User.Phone}}
+                </p>
+                <h3>Адресс</h3>
+                <p>
+                    Дом: {{.Order.Address.House}}
+                </p>
+                <p>
+                    Улица: {{.Order.Address.Street}}
+                </p>
+                <p>
+                    Город: {{.Order.Address.City}}
+                </p>
+                <p>
+                    Область: {{.Order.Address.State}}
+                </p>
+                <p>
+                    Почтовый индекс: {{.Order.Address.PostalCode}}
+                </p>
+                <p>
+                    Страна: {{.Order.Address.Country}}
+                </p>
+            </div>
+           
+        
+            <div id="products-container" class="products-container">
+                {{range .Product}}
+                <div class="product">
+                    <img src="/{{.Product.Image}}">
+                    <a href="/products/{{.Product.Category.CategoryName}}/{{.Product.ID}}">
+                        <h2>{{.Product.ProductName}}</h2>
+                    </a>
+                    <div class="product-info">
+                        <h3>Цена: <span id="price">{{.Product.Price}}</span> y.e. * {{.Quantity}}</h3>
+                    </div>
+                </div>
+                <hr>
+                {{end}}
+                 <h3 id="total-price">Итоговая цена: {{.Order.TotalPrice}} y.e.</h3>
+            </div>
+        </div>
+        {{end}}
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+
+</html>

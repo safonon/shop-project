@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{.SSD.Product.ProductName}}</title>
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link rel="stylesheet" href="/static/styles/product.css">
+    <link href="https://iosevka-webfonts.github.io/iosevka/iosevka.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/static/assets/images/logo.png">
+                <h1>HardWare E-Shop</h1>
+            </a>
+        </div>
+
+        <div>
+            {{ if .isAdmin }}
+            <nav>
+                <ul>
+                    <a href="/admin/panel">
+                        <li>Административная панель</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    {{ if .IsAuthorized}}
+                    <a href="/user/logout">
+                        <li>Выход</li>
+                    </a>
+                    {{ else }}
+
+                    <a href="/signup">
+                        <li>Регистрация</li>
+                    </a>
+                    <a href="/login">
+                        <li>Вход</li>
+                    </a>
+                </ul>
+                {{ end }}
+            </nav>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <nav>
+                <ul>
+                    <a href="/user/profile">
+                        <li>Профиль</li>
+                    </a>
+                    <a href="/user/wish-list">
+                        <li>Избранное</li>
+                    </a>
+                    <a href="/user/cart">
+                        <li>Корзина</li>
+                    </a>
+                    <a href="/user/orders">
+                        <li>Заказы</li>
+                    </a>
+                    <a href="/user/comparison">
+                        <li>Сравнение</li>
+                    </a>
+                </ul>
+            </nav>
+            {{ end }}
+            <nav>
+                <ul>
+                    <li>
+                        support@eshop.ru
+                    </li>
+                    <li>
+                        7(123)456-78-90
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <aside>
+            <a href="/products?category=1">
+                <p>Видеокарты</p>
+            </a>
+            <a href="/products?category=2">
+                <p>Процессоры</p>
+            </a>
+            <a href="/products?category=3">
+                <p>Оперативная память</p>
+            </a>
+            <a href="/products?category=4">
+                <p>SSD накопители</p>
+            </a>
+            <a href="/products?category=5">
+                <p>HDD накопители</p>
+            </a>
+        </aside>
+
+        <div class="frame">
+            <h2>SSD: {{.SSD.Product.ProductName}}</h2>
+            <div id="product-info">
+                <img src="/{{.SSD.Product.Image}}">
+                <p><strong>Страна производитель:</strong> {{.SSD.Product.Country}}</p>
+                <p><strong>Описание:</strong> {{.SSD.Product.Description}}</p>
+                <p><strong>Бренд:</strong> {{.SSD.Product.Brand}}</p>
+                <p><strong>Наличие:</strong> {{.SSD.Product.Stock}}</p>
+                <p><strong>Цена:</strong> {{.SSD.Product.Price}}  y.e.</p>
+
+                <p><strong>Объём:</strong> {{.SSD.Capacity}} (TB)</p>
+                <p><strong>Интерфейс подключения:</strong> {{.SSD.InputInterface}}</p>
+                <p><strong>Форм Фактор:</strong> {{.SSD.FormFactor}}</p>
+                <p><strong>Скорость чтения:</strong> {{.SSD.ReadSpeed}} (MB/s)</p>
+                <p><strong>Скорость записи:</strong> {{.SSD.WriteSpeed}} (MB/s)</p>
+                <p><strong>Максимальный ресурс записи:</strong> {{.SSD.Endurance}} (TB)</p>
+                <p><strong>Аппаратное шифрование данных:</strong> {{.SSD.Encryption}}</p>
+            </div>
+
+            <div class="rating">
+                <p><strong>Рейтинг:</strong> {{.SSD.Product.Rating}}</p>
+                <p><strong>Всего голосов:</strong> {{.SSD.Product.RatingCount}}</p>
+            </div>
+            {{ if and (.IsAuthorized) (not .isAdmin) }}
+            <h3>Проголосовать:</h3>
+            <div class="score">
+                <ul id="scores">
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                </ul>
+            </div>
+            <div class="buttons">
+                <button id="wish-list-btn" type="submit">Добавить в список желаемого</button>
+                <button id="cart_btn" type="submit">Добавить в корзину</button>
+                <button id="comprassion_btn" type="submit">Добавить в сравнение</button>
+            </div>
+
+            <div class="comments">
+                {{range .Comments}}
+                <div class="comment">
+                    <h4>{{.User.FirstName}} {{.User.LastName}}</h4>
+                    <h5>{{.CreatedAt}}</h5>
+                    <p>{{.Message}}</p>
+                </div>
+                {{end}}
+
+                <form id="commentForm">
+                    <div>
+                        <label for="message">Оставить комментарий:</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit">Прокомментировать</button>
+                    </div>
+                </form>
+            </div>
+            {{end}}
+            {{ if .isAdmin }}
+            <button id="edit-btn" type="submit">Редактировать</button>
+            <button id="delete-btn" type="submit">Удалить</button>
+            <form id="productForm" style="display: none !important;">
+                <div class="form-group">
+                    <label for="product_name">Имя продукта:</label>
+                    <input type="text" id="product_name" name="product_name" value="{{.SSD.Product.ProductName}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="category">Категория:</label>
+                    <input type="text" id="category" name="category" value="SSD" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="country">Страна производитель:</label>
+                    <input type="text" id="country" name="country" value="{{.SSD.Product.Country}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description">{{.SSD.Product.Description}}</textarea><br>
+                </div>
+                <div class="form-group">
+                    <label for="brand">Бренд:</label>
+                    <input type="text" id="brand" name="brand" value="{{.SSD.Product.Brand}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="stock">В наличие:</label>
+                    <input type="number" id="stock" name="stock" value="{{.SSD.Product.Stock}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="price">Цена (рублей):</label>
+                    <input type="number" id="price" name="price" value="{{.SSD.Product.Price}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Объём (TB):</label>
+                    <input type="number" id="capacity" name="capacity" step="0.001" value="{{.SSD.Capacity}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="input_interface">Интерфейс подключения:</label>
+                    <input type="text" id="input_interface" name="input_interface" value="{{.SSD.InputInterface}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="form_factor">Форм Фактор:</label>
+                    <input type="text" id="form_factor" name="form_factor" value="{{.SSD.FormFactor}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="read_speed">Скорость чтения (MB/s):</label>
+                    <input type="number" id="read_speed" name="read_speed" value="{{.SSD.ReadSpeed}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="write_speed">Скорость записи (MB/s):</label>
+                    <input type="number" id="write_speed" name="write_speed" value="{{.SSD.WriteSpeed}}" step="0.01" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="endurance">Максимальный ресурс записи (TB):</label>
+                    <input type="number" id="endurance" name="endurance" value="{{.SSD.Endurance}}" required><br>
+                </div>
+                <div class="form-group">
+                    <label for="encryption">Аппаратное шифрование данных:</label>
+                    <input type="text" id="encryption" name="encryption" value="{{.SSD.Encryption}}" required><br>
+                </div>
+                <button type="submit">Изменить</button>
+            </form>
+            {{end}}
+        </div>
+
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li>
+                    support@eshop.ru
+                </li>
+                <li>
+                    7(123)456-78-90
+                </li>
+                <li>
+                    &copy;
+                </li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+<script src="/static/scripts/utility.js"></script>
+<script src="/static/scripts/oneProduct.js"></script>
+
+</html>
